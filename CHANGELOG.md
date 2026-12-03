@@ -2,6 +2,12 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## [1.0.27] - 2026-12-03
+
+### Fixed
+
+- Menu group dividers draw the reference divider's colour, the 1px rgb(154, 162, 172) line the file browser header uses, with normal blending, in place of the darker grey line (rgb(140, 147, 158)) that JupyterLab's core `mix-blend-mode: multiply` rule produced
+
 ## [1.0.26] - 2026-11-03
 
 ### Fixed
