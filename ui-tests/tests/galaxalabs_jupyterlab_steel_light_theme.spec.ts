@@ -208,7 +208,18 @@ test('should render a notebook with the theme', async ({ page }) => {
   }, fileName);
   await page.theme.setTheme(THEME_NAME);
 
-  await expect(page.locator('.jp-Notebook')).toBeVisible();
+  // The cells, the syntax colours and the kernel name arrive after the panel; a screenshot
+  // taken earlier shows raw markdown and "No Kernel".
+  const panel = page.locator('.jp-NotebookPanel');
+  await expect(
+    panel.getByRole('heading', { name: 'Steel Light Theme' })
+  ).toBeVisible();
+  await expect(
+    panel.locator('.jp-CodeCell .cm-line span').first()
+  ).toBeVisible();
+  await expect(panel.locator('.jp-Toolbar-kernelName')).toHaveText(
+    'Python 3 (ipykernel)'
+  );
 
   await page.addStyleTag({ content: VOLATILE_COLUMN_HIDDEN });
 
