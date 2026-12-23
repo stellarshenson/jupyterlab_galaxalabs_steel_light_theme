@@ -2,6 +2,16 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## [1.0.29] - 2026-12-23
+
+### Changed
+
+- Upgrade to extension template v4.7.0 and Makefile 1.50
+
+### Fixed
+
+- A terminal in JupyterLab 4.7 no longer shows a second scrollbar beside the browser's: the theme hides the one the terminal component xterm.js draws itself. The mouse wheel and Shift+PageUp scroll the terminal history; dragging a scrollbar does not
+
 ## [1.0.27] - 2026-12-03
 
 ### Fixed
